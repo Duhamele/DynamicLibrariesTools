@@ -70,7 +70,7 @@ namespace dlt::ats
         std::string output="_Z";
         if (std::meta::is_function(info))
         {
-            output+=name(std::meta::)
+            output+=name(info);//TODO Ok?
         }
 
 
