@@ -74,7 +74,7 @@ namespace dlt::ats
         }
 
 
-
+        return output;
     }
 
     consteval bool has_qualified_type(std::meta::info info_type)
@@ -274,41 +274,6 @@ namespace dlt::ats
     }
 
 
-    template<std::meta::info info_func>
-    consteval auto _symbol_func_without_template_no_use()
-    {
-        if (std::meta::is_function(info_func)&&!std::meta::is_template(info_func))
-            throw "Error ";
-
-
-        return "";
-
-    }
-    template<std::meta::info info_func>
-    consteval auto symbol_func_with_template()
-    {
-        if(std::meta::is_function_template(info_func))
-            throw "Error ";
-        return "";
-    }
-
-
-    template<std::meta::info info_func>
-    consteval auto symbol_func()
-    {
-        static_assert(std::meta::is_function(info_func));
-        if (std::meta::has_c_language_linkage(info_func))
-        {
-            return std::meta::identifier_of(info_func);
-        }
-        if (std::meta::is_template(info_func))
-        {
-            return symbol_func_with_template<info_func>();
-        }else
-        {
-            return  _symbol_func_without_template_no_use<info_func>();
-        }
-    }
 }
 
 
