@@ -36,20 +36,20 @@ namespace dlt::ats
      * @param info_type
      * @return
      */
-    [[nodiscard]] consteval auto builtin_type(std::meta::info info_type);
+    [[nodiscard]] consteval std::string_view builtin_type(std::meta::info info_type);
 
-    [[nodiscard]] consteval  auto qualified_type(std::meta::info info_type);
+    [[nodiscard]] consteval std::string_view qualified_type(std::meta::info info_type);
 
 
-    [[nodiscard]] consteval auto function_type(std::meta::info info_type);
+    [[nodiscard]] consteval std::string_view function_type(std::meta::info info_type);
 
-    [[nodiscard]] consteval auto class_enum_type(std::meta::info info_type);
+    [[nodiscard]] consteval std::string_view class_enum_type(std::meta::info info_type);
 
-    [[nodiscard]] consteval auto array_type(std::meta::info info_type);
-    [[nodiscard]] consteval auto pointer_to_member_type(std::meta::info info_type);
-    [[nodiscard]] consteval auto template_param(std::meta::info info_type);
-    [[nodiscard]] consteval auto decltype_(std::meta::info info_type);
-    [[nodiscard]] consteval auto name(std::meta::info info_type);
+    [[nodiscard]] consteval std::string_view array_type(std::meta::info info_type);
+    [[nodiscard]] consteval std::string_view pointer_to_member_type(std::meta::info info_type);
+    [[nodiscard]] consteval std::string_view template_param(std::meta::info info_type);
+    [[nodiscard]] consteval std::string_view decltype_(std::meta::info info_type);
+    [[nodiscard]] consteval std::string_view name(std::meta::info info_type);
 
 
 
@@ -127,7 +127,7 @@ namespace dlt::ats
 
 
     }
-    consteval auto builtin_type(std::meta::info info_type)
+    consteval std::string_view builtin_type(std::meta::info info_type)
     {
 
         if (std::meta::is_same_type(info_type, ^^void))
@@ -178,10 +178,10 @@ namespace dlt::ats
             return "Ds";
         else if (std::meta::is_same_type(info_type, ^^char8_t))
             return "Du";
-        else if (std::meta::is_same_type(info_type, ^^auto))
-            return "Da";
-        else if (std::meta::is_same_type(info_type, ^^decltype(auto)))
-            return "Dc";
+        // else if (std::meta::is_same_type(info_type, ^^auto))
+        //     return "Da";
+        // else if (std::meta::is_same_type(info_type, ^^decltype(auto)))
+        //     return "Dc";
         else if (std::meta::is_same_type(info_type, ^^std::nullptr_t))
             return "Dn";
         else
@@ -193,7 +193,7 @@ namespace dlt::ats
 
 
 
-    consteval auto type(std::meta::info info_type)
+    consteval std::string_view type(std::meta::info info_type)
     {
         std::string output="";
         if (!std::meta::is_type(info_type))
@@ -246,7 +246,7 @@ namespace dlt::ats
 
     }
 
-    consteval  auto qualified_type(std::meta::info info_type)
+    consteval  std::string_view qualified_type(std::meta::info info_type)
     {
         std::string output="";
 
