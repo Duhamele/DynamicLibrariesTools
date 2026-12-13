@@ -67,10 +67,10 @@ namespace dlt::ats
         {
             return std::meta::identifier_of(info);
         }
-        std::string output="_Z";
+        std::string_view output="_Z";
         if (std::meta::is_function(info))
         {
-            output+=name(info);//TODO Ok?
+           // output+=name(info);//TODO Ok?
         }
 
 
@@ -116,8 +116,8 @@ namespace dlt::ats
             std::meta::is_same_type(info_type,^^char32_t)||
             std::meta::is_same_type(info_type,^^char16_t)||
             std::meta::is_same_type(info_type,^^char8_t)||
-            std::meta::is_same_type(info_type,^^auto)||
-            std::meta::is_same_type(info_type,^^decltype(auto))||
+            //std::meta::is_same_type(info_type,^^auto)||
+            //std::meta::is_same_type(info_type,^^decltype(auto))||
             std::meta::is_same_type(info_type,^^std::nullptr_t)||
             std::meta::is_same_type(info_type,^^decltype(nullptr));
             //TODO detected
@@ -129,67 +129,64 @@ namespace dlt::ats
     }
     consteval auto builtin_type(std::meta::info info_type)
     {
-        switch (info_type)
-        {
-        case ^^void:
+
+        if (std::meta::is_same_type(info_type, ^^void))
             return "v";
-        case ^^wchar_t:
+        else if (std::meta::is_same_type(info_type, ^^wchar_t))
             return "w";
-        case ^^bool:
+        else if (std::meta::is_same_type(info_type, ^^bool))
             return "b";
-        case ^^char:
+        else if (std::meta::is_same_type(info_type, ^^char))
             return "c";
-        case ^^signed char:
+        else if (std::meta::is_same_type(info_type, ^^signed char))
             return "a";
-        case ^^unsigned char:
+        else if (std::meta::is_same_type(info_type, ^^unsigned char))
             return "h";
-        case ^^short:
+        else if (std::meta::is_same_type(info_type, ^^short))
             return "s";
-        case ^^unsigned short:
+        else if (std::meta::is_same_type(info_type, ^^unsigned short))
             return "t";
-        case ^^int:
+        else if (std::meta::is_same_type(info_type, ^^int))
             return "i";
-        case ^^unsigned int:
+        else if (std::meta::is_same_type(info_type, ^^unsigned int))
             return "j";
-        case ^^long:
+        else if (std::meta::is_same_type(info_type, ^^long))
             return "l";
-        case ^^unsigned long:
+        else if (std::meta::is_same_type(info_type, ^^unsigned long))
             return "m";
-        case ^^long long:
+        else if (std::meta::is_same_type(info_type, ^^long long))
             return "x";
-        case ^^unsigned long long:
+        else if (std::meta::is_same_type(info_type, ^^unsigned long long))
             return "y";
-        case ^^__int128:
+        else if (std::meta::is_same_type(info_type, ^^__int128))
             return "n";
-        case ^^unsigned __int128:
+        else if (std::meta::is_same_type(info_type, ^^unsigned __int128))
             return "o";
-        case ^^float:
+        else if (std::meta::is_same_type(info_type, ^^float))
             return "f";
-        case ^^double:
+        else if (std::meta::is_same_type(info_type, ^^double))
             return "d";
-        case ^^long double:
+        else if (std::meta::is_same_type(info_type, ^^long double))
             return "e";
-        case ^^__float128:
+        else if (std::meta::is_same_type(info_type, ^^__float128))
             return "g";
-        // case ^^... :
-        //     return "z";
-        case ^^std::bfloat16_t:
+        else if (std::meta::is_same_type(info_type, ^^std::bfloat16_t))
             return "DF16b";
-        case ^^char32_t:
+        else if (std::meta::is_same_type(info_type, ^^char32_t))
             return "Di";
-        case ^^char16_t:
+        else if (std::meta::is_same_type(info_type, ^^char16_t))
             return "Ds";
-        case ^^char8_t:
+        else if (std::meta::is_same_type(info_type, ^^char8_t))
             return "Du";
-        case ^^auto:
+        else if (std::meta::is_same_type(info_type, ^^auto))
             return "Da";
-        case ^^decltype(auto):
+        else if (std::meta::is_same_type(info_type, ^^decltype(auto)))
             return "Dc";
-        case ^^std::nullptr_t:
+        else if (std::meta::is_same_type(info_type, ^^std::nullptr_t))
             return "Dn";
-        default:
+        else
             throw std::invalid_argument("Unknown type");
-        }
+
     }
 
 
