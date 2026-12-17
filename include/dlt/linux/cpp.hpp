@@ -36,21 +36,21 @@ namespace dlt::ats
      * @param info_type
      * @return
      */
-    [[nodiscard]] consteval std::string_view builtin_type(std::meta::info info_type);
+    [[nodiscard]] consteval std::string builtin_type(std::meta::info info_type);
 
-    [[nodiscard]] consteval std::string_view qualified_type(std::meta::info info_type);
+    [[nodiscard]] consteval std::string qualified_type(std::meta::info info_type);
 
 
-    [[nodiscard]] consteval std::string_view function_type(std::meta::info info_type);
+    [[nodiscard]] consteval std::string function_type(std::meta::info info_type);
 
-    [[nodiscard]] consteval std::string_view class_enum_type(std::meta::info info_type);
+    [[nodiscard]] consteval std::string class_enum_type(std::meta::info info_type);
 
-    [[nodiscard]] consteval std::string_view array_type(std::meta::info info_type);
-    [[nodiscard]] consteval std::string_view pointer_to_member_type(std::meta::info info_type);
-    [[nodiscard]] consteval std::string_view template_param(std::meta::info info_type);
-    [[nodiscard]] consteval std::string_view decltype_(std::meta::info info_type);
-    [[nodiscard]] consteval std::string_view name(std::meta::info info_type);
-
+    [[nodiscard]] consteval std::string array_type(std::meta::info info_type);
+    [[nodiscard]] consteval std::string pointer_to_member_type(std::meta::info info_type);
+    [[nodiscard]] consteval std::string template_param(std::meta::info info_type);
+    [[nodiscard]] consteval std::string decltype_(std::meta::info info_type);
+    [[nodiscard]] consteval std::string name(std::meta::info info_type);
+    [[nodiscard]] consteval std::string symbol_identifier(std::string name);
 
 
 
@@ -67,7 +67,7 @@ namespace dlt::ats
         {
             return std::meta::identifier_of(info);
         }
-        std::string_view output="_Z";
+        std::string output="_Z";
         if (std::meta::is_function(info))
         {
            // output+=name(info);//TODO Ok?
@@ -127,7 +127,7 @@ namespace dlt::ats
 
 
     }
-    consteval std::string_view builtin_type(std::meta::info info_type)
+    consteval std::string builtin_type(std::meta::info info_type)
     {
 
         if (std::meta::is_same_type(info_type, ^^void))
@@ -193,7 +193,7 @@ namespace dlt::ats
 
 
 
-    consteval std::string_view type(std::meta::info info_type)
+    consteval std::string type(std::meta::info info_type)
     {
         std::string output="";
         if (!std::meta::is_type(info_type))
@@ -246,7 +246,7 @@ namespace dlt::ats
 
     }
 
-    consteval  std::string_view qualified_type(std::meta::info info_type)
+    consteval  std::string qualified_type(std::meta::info info_type)
     {
         std::string output="";
 
@@ -267,6 +267,14 @@ namespace dlt::ats
 
         }
         output+=type(info_type);
+        return output;
+    }
+
+    consteval std::string symbol_identifier(std::string name)
+    {
+        size_t length=name.length();
+        std::string output=std::to_string(length);
+        output+=name;
         return output;
     }
 
