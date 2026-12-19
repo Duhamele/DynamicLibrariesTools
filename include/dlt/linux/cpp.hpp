@@ -17,7 +17,7 @@ namespace dlt::ats
      * @param info_type a symbol
      * @return the mangle symbol
      */
-    [[nodiscard]] consteval auto mangled_name(std::meta::info info_type);
+    [[nodiscard]] consteval std::string mangled_name(std::meta::info info_type);
     /**
      *
      * @param info_type
@@ -54,7 +54,7 @@ namespace dlt::ats
 
 
     // Tool
-    [[nodiscard]] consteval consteval std::string concat(
+    [[nodiscard]]  consteval std::string concat(
     std::string_view a,
     std::string_view b
 ) {
@@ -69,16 +69,16 @@ namespace dlt::ats
 
 
 
-    consteval auto mangled_name(std::meta::info info)
+    consteval std::string mangled_name(std::meta::info info)
     {
         if (std::meta::has_c_language_linkage(info))
         {
-            return std::meta::identifier_of(info);
+            return std::string(std::meta::identifier_of(info));
         }
         std::string output="_Z";
         if (std::meta::is_function(info))
         {
-           // output+=name(info);//TODO Ok?
+            output+=name_complete(info);//TODO Ok?
         }
 
 
@@ -280,7 +280,7 @@ namespace dlt::ats
 
     consteval std::string symbol_identifier(std::string_view name)
     {
-        size_t length=name.length();
+        int length=name.length();
         std::string output=std::to_string(length);
         output+=name;
         return output;
