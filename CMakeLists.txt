@@ -26,4 +26,7 @@ add_compile_definitions(DLT_VERSION_PATCH=0)
 add_subdirectory(src)
 
 
+add_subdirectory(tests)
+
 add_executable(test tests/test.cpp)
+
