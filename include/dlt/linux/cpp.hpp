@@ -6,7 +6,51 @@
 #include <meta>
 #include <stdfloat>
 #if __cplusplus >= 202400L // is provisional
+consteval char number_to_char(int number)
+{
+    switch (number)
+    {
+    case 0:
+        return '0';
+    case 1:
+        return '1';
+    case 2:
+        return '2';
+    case 3:
+        return '3';
+    case 4:
+        return '4';
+    case 5:
+        return '5';
+    case 6:
+        return '6';
+    case 7:
+        return '7';
+    case 8:
+        return '8';
+    case 9:
+        return '9';
+    default:
+        throw std::invalid_argument("invalid number");
+    }
+}
 
+consteval std::string to_string(int a)
+{
+
+    if (a<=0)
+    {
+        throw std::out_of_range("int");
+    }
+    std::string output="";
+    while (a<10)
+    {
+        output=number_to_char(a%10)+output;
+        a=a/10;
+    }
+    return number_to_char(a)+output;
+
+}
 
 namespace dlt::ats
 {
