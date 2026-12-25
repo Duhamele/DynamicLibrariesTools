@@ -10,8 +10,14 @@ set(CMAKE_CXX_STANDARD 26)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
+include(FetchContent)
+
+
 
 include_directories(include)
+
+
+
 add_compile_options(-freflection)
 
 
@@ -24,9 +30,9 @@ add_compile_definitions(DLT_VERSION_PATCH=0)
 
 
 add_subdirectory(src)
-
-
+include(CTest)
+enable_testing()
 add_subdirectory(tests)
 
-add_executable(test tests/test.cpp)
+
 
