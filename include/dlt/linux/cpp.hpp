@@ -3,6 +3,7 @@
 #if __cplusplus
 #include <string>
 #define __glibcxx_reflection 202506L
+#include <algorithm>
 #include <meta>
 #include <stdfloat>
 #if __cplusplus >= 202400L // is provisional
@@ -35,22 +36,9 @@ consteval char number_to_char(int number)
     }
 }
 
-consteval std::string to_string(int a)
-{
 
-    if (a<=0)
-    {
-        throw std::out_of_range("int");
-    }
-    std::string output="";
-    while (a<10)
-    {
-        output=number_to_char(a%10)+output;
-        a=a/10;
-    }
-    return number_to_char(a)+output;
 
-}
+
 
 namespace dlt::ats
 {
@@ -106,7 +94,22 @@ namespace dlt::ats
         result.append(b);
         return result;
     }
+    consteval std::string_view to_string(int a)
+    {
 
+        std::string output;
+
+        do
+        {
+            char b=number_to_char(a % 10);
+            output =concat( std::string(&b,1),output);
+            a /= 10;
+        }
+        while (a > 0);
+
+
+        return {std::define_static_string(output),output.size()};
+    }
 
     template<std::meta::info info_type>
     [[nodiscard]] consteval auto extended_qualifier();
