@@ -4,6 +4,7 @@
 #include <string>
 #define __glibcxx_reflection 202506L
 #include <algorithm>
+#include <cassert>
 #include <meta>
 #include <stdfloat>
 #if __cplusplus >= 202400L // is provisional
@@ -49,7 +50,7 @@ namespace dlt::ats
      * @param info_type a symbol
      * @return the mangle symbol
      */
-    [[nodiscard]] consteval std::string mangled_name(std::meta::info info_type);
+    [[nodiscard]] consteval std::string_view mangled_name(std::meta::info info_type);
     /**
      *
      * @param info_type
@@ -81,18 +82,18 @@ namespace dlt::ats
     [[nodiscard]] consteval std::string pointer_to_member_type(std::meta::info info_type);
     [[nodiscard]] consteval std::string template_param(std::meta::info info_type);
     [[nodiscard]] consteval std::string decltype_(std::meta::info info_type);
-    [[nodiscard]] consteval std::string name_complete(std::meta::info info_type);
+    [[nodiscard]] consteval std::string_view name_complete(std::meta::info info_type);
     [[nodiscard]] consteval std::string symbol_identifier(std::string_view name);
 
 
     // Tool
-    [[nodiscard]]  consteval std::string concat(
+    [[nodiscard]]  consteval std::string_view concat(
     std::string_view a,
     std::string_view b
 ) {
         std::string result(a);
         result.append(b);
-        return result;
+        return  {std::define_static_string(result),result.size()};
     }
     consteval std::string_view to_string(int a)
     {
@@ -116,20 +117,21 @@ namespace dlt::ats
 
 
 
-    consteval std::string mangled_name(std::meta::info info)
+    consteval std::string_view mangled_name(std::meta::info info)
     {
         if (std::meta::has_c_language_linkage(info))
         {
-            return std::string(std::meta::identifier_of(info));
+            std::string output=std::string(std::meta::identifier_of(info));
+            return {std::define_static_string(output),output.size()};
         }
         std::string output="_Z";
         if (std::meta::is_function(info))
         {
-            output+=name_complete(info);//TODO Ok?
+            output+=name_complete(info);//TODO Ok?No
         }
 
 
-        return output;
+        return {std::define_static_string(output),output.size()};
     }
 
     consteval bool has_qualified_type(std::meta::info info_type)
@@ -328,11 +330,11 @@ namespace dlt::ats
     consteval std::string symbol_identifier(std::string_view name)
     {
         int length=name.length();
-        std::string output=std::to_string(length);
+        std::string output=std::string(to_string(length));
         output+=name;
         return output;
     }
-    consteval std::string name_complete(std::meta::info info_type)
+    consteval std::string_view name_complete(std::meta::info info_type)
     {
         std::string output=symbol_identifier(std::meta::identifier_of(info_type));
 
@@ -341,7 +343,7 @@ namespace dlt::ats
             info_type=std::meta::parent_of(info_type);
             output=concat(symbol_identifier(std::meta::identifier_of(info_type)),output);
         }
-        return output;
+        return {std::define_static_string(output),output.size()};
     }
 
 
