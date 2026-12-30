@@ -10,8 +10,9 @@ int main()
 
 
     void * handle=dlopen(LIB_FILE, RTLD_LAZY);
-    std::string name=dlt::ats::mangled_name(^^namespace_add::class_add::test_add);
-    int (*func)(int,int)=reinterpret_cast<int(*)(int, int)>(dlsym(handle,name .c_str()));
+    std::string_view name=dlt::ats::mangled_name(^^namespace_add::class_add::test_add);
+
+    int (*func)(int,int)=reinterpret_cast<int(*)(int, int)>(dlsym(handle,name.data()));
     int a=func(1,2);
     int b=func(2,3);
 }
