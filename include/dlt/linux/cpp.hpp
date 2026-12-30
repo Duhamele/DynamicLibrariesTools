@@ -338,9 +338,16 @@ namespace dlt::ats
     {
         std::string output=symbol_identifier(std::meta::identifier_of(info_type));
 
-        while (std::meta::has_parent(info_type))
+        while (std::meta::has_parent(info_type) && std::meta::parent_of(info_type)!=^^::)
         {
-            info_type=std::meta::parent_of(info_type);
+            info_type=std::meta::dealias(std::meta::parent_of(info_type));
+            if (!std::meta::has_identifier(info_type))
+            {
+                throw std::meta::exception(
+            std::string("f attend un type, reçu : ")
+                + std::string(std::meta::display_string_of(info_type)),
+            info_type);
+            }
             output=concat(symbol_identifier(std::meta::identifier_of(info_type)),output);
         }
         return {std::define_static_string(output),output.size()};
